@@ -1,0 +1,27 @@
+# Render blueprint for the Madrasi Dosa server (API and owner dashboard data).
+# The web pages are hosted on Vercel and call this server.
+services:
+  - type: web
+    name: madrasi-dosa-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/settings
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      # Your MongoDB Atlas connection link (your database must allow Render to connect).
+      - key: MONGODB_URI
+        sync: false
+      # Owner dashboard password.
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Fixed key for owner logins, so logins survive restarts and new deploys.
+      - key: ADMIN_SECRET
+        generateValue: true
+      # Your public web address (the Vercel address). QR codes point to it.
+      - key: PUBLIC_URL
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Kolkata
